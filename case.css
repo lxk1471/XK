@@ -4,8 +4,8 @@
 .campus-gallery{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.campus-gallery figure{min-width:0}.campus-gallery img{width:100%;height:auto}.story-block>*{min-width:0}.fairy-story>*{min-width:0}
 @media(max-width:740px){.campus-gallery{display:block}}
 
-@font-face{font-family:Huninn;src:url('fonts/Huninn-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:Nunito;src:url('fonts/Nunito.ttf') format('truetype');font-weight:200 1000;font-display:swap}
+@font-face{font-family:Huninn;src:url('fonts/Huninn-subset.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Nunito;src:url('fonts/Nunito-subset.woff2') format('woff2');font-weight:200 1000;font-display:swap}
 :root{--purple:#7650ac;--ink:#272132;--muted:#6f6579;--line:#e2dbe9;--nav:85px}
 body,input,button,select,textarea{font-family:'Nunito','Huninn',sans-serif;line-height:1.9}
 h1,h2,h3,h4{font-weight:600;letter-spacing:0;line-height:1.55}
@@ -29,8 +29,8 @@ header .contact-nav{font-size:13px}header nav a:not(.button){padding:8px 0}.supp
 @media(prefers-reduced-motion:reduce){.orbital-drawing{transform:none!important;transition:none;will-change:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 
 /* Selected typography: LINE Seed TW + Nunito, local fonts. */
-@font-face{font-family:LineSeed;src:url('fonts/LINESeedTW-Rg.woff2') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:LineSeed;src:url('fonts/LINESeedTW-Bd.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:LineSeed;src:url('fonts/LINESeedTW-Rg-subset.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:LineSeed;src:url('fonts/LINESeedTW-Bd-subset.woff2') format('woff2');font-weight:700;font-display:swap}
 body,body.line-font{font-family:'Nunito','LineSeed',sans-serif;color:#3e3448;font-weight:400;font-synthesis:none}
 h1,h2,h3,h4,body.line-font h1,body.line-font h2,body.line-font h3{font-family:inherit;font-weight:700;line-height:1.45}
 button,input,select,textarea{font-family:inherit}.button{font-weight:700}
