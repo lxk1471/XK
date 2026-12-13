@@ -2,25 +2,30 @@
 const audio = document.getElementById('site-bgm');
 const button = document.getElementById('music-toggle');
 if (!audio || !button) return;
-let enabled = true, frame = 0, generation = 0, blocked = false;
-try { enabled = localStorage.getItem('portfolio-music') !== 'off'; } catch {}
+const label = button.querySelector('.music-label') || button.querySelector('span');
+// First visit: stay off until the visitor taps. Afterwards remember the choice.
+let pref = null;
+try { pref = localStorage.getItem('portfolio-music'); } catch {}
+let enabled = pref === 'on', frame = 0, generation = 0, blocked = false, failed = false;
 const videos = [...document.querySelectorAll('video')];
 const videoPlaying = () => videos.some(v => !v.paused && !v.ended);
-const label = button.querySelector('span');
 function draw() {
- label.textContent = !enabled ? '音樂：關' : blocked ? '開啟音樂' : videoPlaying() ? '音樂：暫停' : '音樂：開';
- button.setAttribute('aria-pressed', String(enabled && !blocked));
+ const paused = enabled && !blocked && videoPlaying();
+ label.textContent = failed ? '音樂載入失敗・重試' : !enabled ? '音樂：關' : blocked ? '點按開啟音樂' : paused ? '音樂已暫停' : '音樂播放中';
+ button.dataset.state = failed || blocked ? 'blocked' : !enabled ? 'off' : paused ? 'paused' : 'on';
+ button.setAttribute('aria-pressed', String(enabled && !blocked && !failed));
+ button.setAttribute('aria-label', enabled && !blocked && !failed ? '關閉背景音樂' : '開啟背景音樂');
  button.title = 'Reverie · Scott Buckley';
 }
 function stop() { generation++; cancelAnimationFrame(frame); audio.pause(); audio.volume = 0; }
 async function start() {
- if (!enabled || videoPlaying() || document.hidden) return;
+ if (!enabled || videoPlaying() || document.hidden) { draw(); return; }
  const token = ++generation;
  cancelAnimationFrame(frame); audio.volume = 0;
  try {
   await audio.play();
   if (token !== generation) return;
-  blocked = false; draw();
+  blocked = false; failed = false; draw();
   const began = performance.now();
   function fade(now) {
    if (token !== generation) return;
@@ -31,7 +36,9 @@ async function start() {
  } catch { if (token === generation) { blocked = true; draw(); } }
 }
 button.addEventListener('click', () => {
- enabled = blocked || !enabled; if (blocked && audio.error) audio.load(); blocked = false;
+ enabled = blocked || failed || !enabled;
+ if ((blocked || failed) && audio.error) audio.load();
+ blocked = false; failed = false;
  try { localStorage.setItem('portfolio-music', enabled ? 'on' : 'off'); } catch {}
  if (enabled) start(); else stop();
  draw();
@@ -42,6 +49,6 @@ videos.forEach(video => {
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
 window.addEventListener('pagehide', stop);
-audio.addEventListener('error', () => { stop(); blocked = true; draw(); label.textContent = '音樂載入失敗・重試'; });
+audio.addEventListener('error', () => { stop(); failed = true; draw(); });
 draw(); if (enabled) start();
 })();
