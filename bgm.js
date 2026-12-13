@@ -31,7 +31,7 @@ async function start() {
  } catch { if (token === generation) { blocked = true; draw(); } }
 }
 button.addEventListener('click', () => {
- enabled = blocked || !enabled; blocked = false;
+ enabled = blocked || !enabled; if (blocked && audio.error) audio.load(); blocked = false;
  try { localStorage.setItem('portfolio-music', enabled ? 'on' : 'off'); } catch {}
  if (enabled) start(); else stop();
  draw();
