@@ -1,29 +1,6 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Hero audit card: step selector
-  const steps = [...document.querySelectorAll('.audit-step')];
-  const note = document.getElementById('audit-note');
-  if (steps.length && note) {
-    const select = (btn) => {
-      steps.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      note.innerHTML = btn.dataset.note || '';
-    };
-    steps.forEach((btn) => btn.addEventListener('click', () => select(btn)));
-    if (!reduced) {
-      let i = 0, timer = null;
-      const cycle = () => { i = (i + 1) % steps.length; select(steps[i]); };
-      const start = () => { if (!timer) timer = setInterval(cycle, 3400); };
-      const stop = () => { clearInterval(timer); timer = null; };
-      const card = document.querySelector('.audit-card');
-      card.addEventListener('pointerenter', stop);
-      card.addEventListener('focusin', stop);
-      card.addEventListener('pointerleave', start);
-      document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
-      start();
-    }
-  }
-
   // Scroll reveals
   const targets = document.querySelectorAll(
     '.section-heading,.project,.impact-grid article,.fairy-evidence,.service-card,.case-card,.game-card,.award-group,.timeline article,.process-flow,.proof-item'
